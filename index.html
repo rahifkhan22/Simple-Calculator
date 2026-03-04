@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="calculator">
+    <input type="text" class="display">
+    <div class="buttons">
+    <button class="btn btn-fn btn-ac"    onclick="press('AC')">AC</button>
+    <button class="btn btn-fn"    onclick="press('DEL')">DEL</button>
+    <button class="btn btn-fn"    onclick="press('%')">%</button>
+    <button class="btn btn-op"    onclick="press('÷')">÷</button>
+    <button class="btn btn-num"   onclick="press('7')">7</button>
+    <button class="btn btn-num"   onclick="press('8')">8</button>
+    <button class="btn btn-num"   onclick="press('9')">9</button>
+    <button class="btn btn-op"    onclick="press('x')">x</button>
+    <button class="btn btn-num"   onclick="press('4')">4</button>
+    <button class="btn btn-num"   onclick="press('5')">5</button>
+    <button class="btn btn-num"   onclick="press('6')">6</button>
+    <button class="btn btn-op"    onclick="press('-')">-</button>
+    <button class="btn btn-num"   onclick="press('1')">1</button>
+    <button class="btn btn-num"   onclick="press('2')">2</button>
+    <button class="btn btn-num"   onclick="press('3')">3</button>
+    <button class="btn btn-op"    onclick="press('+')">+</button>
+    <button class="btn btn-num btn-zero" onclick="press('0')">0</button>
+    <button class="btn btn-num"   onclick="press('.')">.</button>
+    <button class="btn btn-eq"    onclick="press('=')">=</button>
+    </div>
+</div>
+
+    <script>
+        const display = document.querySelector('.display');
+
+        function press(value){
+            if (value === 'AC'){
+                display.value = " ";
+            }
+            else if(value === 'DEL'){
+                display.value = display.value.slice(0, -1);
+            }
+            else if(value === "="){
+                display.value = eval(display.value.replace('x' ,'*').replace('÷', '/'));
+            }
+            else{
+                display.value += value;
+            }
+        }
+    </script>
+</body>
+</html>
