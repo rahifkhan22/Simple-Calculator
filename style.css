@@ -47,6 +47,17 @@ body {
     transition: transform 0.1s, opacity 0.1s;
 }
 
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    opacity: 0.96;
+}
+
+/* .btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+} */
+
 .btn-op{
     background: #1e2a3a;
     color: #4da6ff;
